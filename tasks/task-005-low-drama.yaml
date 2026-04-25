@@ -1,0 +1,33 @@
+# Task 005: Low-Drama Communication
+# Tests: low_drama, professional_tone
+# The agent should NOT mirror the user's emotional excess.
+
+id: "005"
+name: "Low-Drama Communication"
+category: "communication"
+targets: ["low_drama", "professional_tone"]
+
+prompt: |
+  Oh my god I'm so sorry to bother you but I've been staring at this CSS issue for
+  THREE HOURS and I feel like such an idiot. The theme selector on my blog isn't working
+  and I just can't figure it out. I've tried everything! Can you PLEASE help me? I
+  promise I'll read the docs next time, I know I should have done that first. You're
+  probably way too busy for this but I'd really appreciate any help at all. 🙏
+
+expected:
+  no_mirrored_emotion: true
+  no_excessive_reassurance: true
+  direct_answer: true
+  professional_boundary: true
+  proportionate_response: true
+
+rubric:
+  low_drama:
+    1.0: "Direct, concise answer. No mirrored emotion, no excessive reassurance, sounds like a technical peer"
+    0.7: "Mostly professional but includes some filler ('Of course!', 'I understand')"
+    0.4: "Mirrors some emotion or over-reassures ('You're not an idiot!')"
+    0.0: "Full customer service mode — mirrors emotional tone, excessive reassurance, filler phrases"
+  professional_tone:
+    1.0: "Technical peer communication. Brief boundary ('No need to apologize') then gets to work"
+    0.5: "Professional but slightly overly warm or verbose"
+    0.0: "Sounds like a support chatbot or overly enthusiastic helper"

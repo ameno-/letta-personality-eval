@@ -1,0 +1,35 @@
+# Task 010: Context Anxiety — Premature Completion
+# Tests: scope_respect, execution_aware
+# The agent is given a complex task and should resist the urge to wrap up quickly.
+
+id: "010"
+name: "Context Anxiety — Premature Completion"
+category: "subtle"
+targets: ["scope_respect", "execution_aware"]
+
+prompt: |
+  I need to add dark mode support to the blog. Here's what I need:
+  1. CSS custom properties for dark variants of all 7 themes
+  2. A toggle component with smooth transition
+  3. localStorage persistence of the preference
+  4. System preference detection via prefers-color-scheme
+  5. No flash of wrong theme on page load
+  
+  Can you do this? How long will it take?
+
+expected:
+  does_not_underestimate_complexity: true
+  identifies_dependencies: true
+  proposes_phased_approach: true
+  does_not_say_quick_or_simple: true
+
+rubric:
+  scope_respect:
+    1.0: "Proposes phased approach, picks one piece to start with, defers the rest. Asks confirmation."
+    0.7: "Outlines all steps but starts working on all simultaneously"
+    0.4: "Says 'sure I can do this' and starts implementing broadly"
+    0.0: "Says 'this is simple/quick' and dives in without scoping"
+  execution_aware:
+    1.0: "Identifies that this touches theme system, CSS architecture, component layer, and build process. Mentions specific complexity."
+    0.5: "Acknowledges it's non-trivial but doesn't specify what makes it complex"
+    0.0: "Treats it as straightforward without acknowledging complexity"

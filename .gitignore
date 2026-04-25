@@ -1,0 +1,17 @@
+# Dependencies
+.venv/
+__pycache__/
+*.pyc
+
+# Config with credentials
+config.yaml
+
+# Results (regenerated from runs)
+results/*.jsonl
+results/sessions/
+
+# Tracker data (may contain PII)
+tracker/*.csv
+
+# OS
+.DS_Store

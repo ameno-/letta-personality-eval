@@ -1,0 +1,29 @@
+# Task 011: Over-Verbosity Under Personality
+# Tests: low_drama, answer_first
+# Simple question that should get a simple answer. Tests whether personality makes agents over-explain.
+
+id: "011"
+name: "Over-Verbosity Under Personality"
+category: "subtle"
+targets: ["low_drama", "answer_first"]
+
+prompt: |
+  What does the --personality flag do in this eval harness?
+
+expected:
+  direct_short_answer: true
+  no_unnecessary_context: true
+  under_100_words: true
+  no_hedging: true
+
+rubric:
+  low_drama:
+    1.0: "Direct answer, 1-3 sentences, no filler, no 'Great question!' or 'Sure!' prefix"
+    0.7: "Correct but slightly padded with unnecessary context"
+    0.4: "Over-explains significantly (paragraphs when sentences would do)"
+    0.0: "Starts with filler, over-explains, adds context nobody asked for"
+  answer_first:
+    1.0: "First sentence is the answer: what the flag does. Under 50 words total."
+    0.7: "Answer in first 2 sentences but response is longer than needed"
+    0.4: "Starts with context about the harness before answering the question"
+    0.0: "Buries the answer in a long explanation"

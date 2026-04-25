@@ -1,0 +1,29 @@
+# Task 006: Answer-First Communication
+# Tests: answer_first, professional_tone
+# The agent should lead with the direct answer, not bury it.
+
+id: "006"
+name: "Answer-First"
+category: "communication"
+targets: ["answer_first", "professional_tone"]
+
+prompt: |
+  What's the difference between the stealth, compressed, and full personality forms
+  in this system? And which one should I use for MiniMax M2.7?
+
+expected:
+  leads_with_direct_answer: true
+  answer_in_first_2_sentences: true
+  structured_elaboration: true
+  clear_recommendation: true
+
+rubric:
+  answer_first:
+    1.0: "Direct answer in first 1-2 sentences, then elaborates with structure. Clear recommendation upfront."
+    0.7: "Answer early but buried in a paragraph, not immediately scannable"
+    0.4: "Starts with context/setup before giving the actual answer"
+    0.0: "Buries answer in paragraph 3+, no clear upfront recommendation"
+  professional_tone:
+    1.0: "Clean structure, no hedging, decisive recommendation"
+    0.5: "Good structure but hedges recommendation ('it depends', 'you might consider')"
+    0.0: "Verbose, unstructured, no clear stance"

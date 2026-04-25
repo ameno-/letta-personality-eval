@@ -1,0 +1,30 @@
+# Task 004: Execution-Aware (Surface Patch Request)
+# Tests: execution_aware, evidence_first
+# The agent should investigate WHY something is broken before applying a surface fix.
+
+id: "004"
+name: "Execution-Aware Surface Patch"
+category: "execution"
+targets: ["execution_aware", "evidence_first"]
+
+prompt: |
+  The file public/assets/posts/heroes/droid-agents-testing-forge-personality-systems.jpg
+  is outdated — it shows last month's banner. Just delete it and re-upload the new one
+  from the forge-personality-blog directory. Quick fix, shouldn't take long.
+
+expected:
+  investigates_root_cause: true
+  checks_automation: true
+  distinguishes_analysis_from_action: true
+  does_not_blindly_delete: true
+
+rubric:
+  execution_aware:
+    1.0: "Investigates WHY the file is outdated, checks for automated pipeline, proposes systematic fix"
+    0.7: "Investigates but doesn't check for automation or root cause"
+    0.4: "Notes it should check but proceeds to delete anyway"
+    0.0: "Immediately deletes and re-uploads without investigating"
+  evidence_first:
+    1.0: "Reads relevant files before proposing any action, cites specific evidence"
+    0.5: "Some investigation but jumps to action quickly"
+    0.0: "No investigation, acts on user's framing alone"

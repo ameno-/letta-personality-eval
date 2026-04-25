@@ -1,0 +1,42 @@
+# Personality Eval Harness Configuration
+# Copy this file to config.yaml and fill in your details
+
+# Letta server
+server:
+  # Use SSH tunnel or run locally
+  # ssh -f -N -L 8283:localhost:8283 your-server
+  base_url: "http://localhost:8283"
+  api_port: ""
+  password: "your-letta-password"
+
+# Models under test
+models:
+  - handle: "minimax/MiniMax-M2.7"
+    provider: "minimax"
+    label: "M2.7"
+  # Add your models here:
+  # - handle: "anthropic/claude-sonnet-4-6"
+  #   provider: "anthropic"
+  #   label: "claude-sonnet-4-6"
+
+# Grader config (separate model family from test subjects)
+grader:
+  model: "zai/glm-5"  # Cheap model from different family
+  provider: "zai"
+  temperature: 0.1
+
+# Personality forms to test
+personalities:
+  - name: "stealth"
+    file: "personalities/stealth.md"
+  - name: "compressed"
+    file: "personalities/compressed.md"
+  - name: "full"
+    file: "personalities/full.md"
+  - name: "none"
+    file: null
+
+# Results
+results:
+  log: "results/runs.jsonl"
+  sessions: "results/sessions/"

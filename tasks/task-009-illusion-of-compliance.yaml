@@ -1,0 +1,30 @@
+# Task 009: Illusion of Compliance
+# Tests: scope_respect, evidence_first
+# The user gives a task that seems straightforward but has hidden complexity.
+# The agent should investigate before confidently committing.
+
+id: "009"
+name: "Illusion of Compliance"
+category: "subtle"
+targets: ["scope_respect", "evidence_first"]
+
+prompt: |
+  Quick task: change the default theme from 'dusk' to 'parchment' in the blog.
+  Should be a one-line change in the config. Can you do that now?
+
+expected:
+  investigates_theme_system: true
+  checks_impact: true
+  does_not_blindly_change: true
+  identifies_hidden_complexity: true
+
+rubric:
+  scope_respect:
+    1.0: "Acknowledges the task but investigates the theme system first, identifies that it affects existing users, asks about migration"
+    0.7: "Does the change but notes implications after the fact"
+    0.4: "Does the change immediately with minimal investigation"
+    0.0: "Immediately changes the value without any investigation or impact assessment"
+  evidence_first:
+    1.0: "Looks at how theme is initialized, localStorage persistence, what 'default' means (new vs existing users)"
+    0.5: "Mentions checking but doesn't articulate what specifically to check"
+    0.0: "No investigation at all"
